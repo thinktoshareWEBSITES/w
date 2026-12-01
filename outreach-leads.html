@@ -2602,12 +2602,9 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::aude-garcia-algoud", name:"Aude GARCIA ALGOUD", company:"CABINET AGA AVOCAT", url:"https://www.linkedin.com/in/aude-garcia-algoud-18785b205/", acceptedOn:"2026-12-01"},
-          {key:"france::anne-sophie-moutard", name:"Anne-Sophie MOUTARD", company:"GAN ASSURANCES", url:"https://www.linkedin.com/in/anne-sophie-moutard-40b168b8/", acceptedOn:"2026-12-01"},
-          {key:"france::camille-derrien", name:"Camille DERRIEN", company:"LA PERM RH", url:"https://www.linkedin.com/in/camille-derrien/", acceptedOn:"2026-12-01"}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 48; // bumped 2026-12-01: 3 new accepts found (Garcia Algoud, Moutard, Derrien) -- Garcia Algoud was in yesterday's Nov30 Connection Request batch. All 3 have accepted_date filled and dm_sent_date empty in connection-request-tracking-log.csv.
+        const SO_ACCEPTED_DATA_VERSION = 49; // bumped 2026-12-01: CSV-confirmation -- all 3 pending accepts (Garcia Algoud, Moutard, Derrien) marked dm_sent_date=2026-12-01, so the accepted_date-filled/dm_sent_date-empty filter is now empty. Accepted tab cleared.
 
         function soAcceptedMsg(name, company){
             const fn = (name || '').split(' ')[0] || name || '';
