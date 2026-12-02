@@ -2603,19 +2603,9 @@
            each time: only rows with accepted_date filled AND dm_sent_date empty -- i.e. accepted
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
-        const SO_ACCEPTED_SEED = [
-          {key:"france::arthur-siraudin", name:"Arthur SIRAUDIN", company:"AM DIGICOM", url:"https://www.linkedin.com/in/arthur-siraudin-0a683625b/", acceptedOn:"2026-12-02"},
-          {key:"france::catherine-nival", name:"Catherine NIVAL", company:"Catherine NIVAL Proprietes privees", url:"https://www.linkedin.com/in/catherine-nival-374a87205/", acceptedOn:"2026-12-02"},
-          {key:"france::benjamin-lajuncomme", name:"Benjamin LAJUNCOMME", company:"Cabinet LEXIA", url:"https://www.linkedin.com/in/benjamin-lajuncomme-a35322155/", acceptedOn:"2026-12-02"},
-          {key:"france::aurelie-beriard", name:"Aurelie BERIARD", company:"BERIARD AVOCAT", url:"https://www.linkedin.com/in/aur%C3%A9lie-b%C3%A9riard-avocat-social-rh/", acceptedOn:"2026-12-02"},
-          {key:"france::catherine-baciu", name:"Catherine BACIU", company:"STUDIO ECHO ARCHITECTURE", url:"https://www.linkedin.com/in/catherinebaciu/", acceptedOn:"2026-12-02"},
-          {key:"france::aurelie-bailly", name:"Aurelie BAILLY", company:"ABY CONSEIL - GCL EXPERT GESTION", url:"https://www.linkedin.com/in/aureliebailly-pilotage-rentabilite-tresorerie/", acceptedOn:"2026-12-02"},
-          {key:"france::aline-fidelis", name:"Aline FIDELIS", company:"AF Design d interieur", url:"https://www.linkedin.com/in/ialinefidelis/", acceptedOn:"2026-12-02"},
-          {key:"france::david-duval", name:"David DUVAL", company:"ATOUT AMENAGEMENT", url:"https://www.linkedin.com/in/david-duval-37200410a/", acceptedOn:"2026-12-02"},
-          {key:"france::benjamin-glorys", name:"Benjamin GLORYS", company:"IXEHO PAU", url:"https://www.linkedin.com/in/benjamin-glorys-23610216b/", acceptedOn:"2026-12-02"}
-        ];
+        const SO_ACCEPTED_SEED = [];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 50; // bumped 2026-12-02: 9 new accepts found (Siraudin, Nival, Lajuncomme, Beriard, Baciu, Bailly, Fidelis, Duval, Glorys) -- Baciu and Bailly were in yesterday's Dec1 Connection Request batch and accepted within a day. All 9 have accepted_date filled and dm_sent_date empty in connection-request-tracking-log.csv.
+        const SO_ACCEPTED_DATA_VERSION = 51; // bumped 2026-12-02: CSV-confirmation clean overwrite -- the 9 Dec2 accepts (Siraudin, Nival, Lajuncomme, Beriard, Baciu, Bailly, Fidelis, Duval, Glorys) had dm_sent_date=2026-12-02 marked in connection-request-tracking-log.csv and are cleared from this tab.
 
         function soAcceptedMsg(name, company){
             const fn = (name || '').split(' ')[0] || name || '';
