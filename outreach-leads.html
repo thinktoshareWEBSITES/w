@@ -2603,12 +2603,9 @@
            each time: only rows with accepted_date filled AND dm_sent_date empty -- i.e. accepted
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
-        const SO_ACCEPTED_SEED = [
-          {key:"france::cathy-martial", name:"Cathy MARTIAL", company:"Hote Serenites", url:"https://www.linkedin.com/in/cathy-martial/", acceptedOn:"2026-12-03"},
-          {key:"france::ange-trobrillant", name:"Ange TROBRILLANT", company:"EXCEL' CONSEILS MANAGEMENT", url:"https://www.linkedin.com/in/ange-mc-trobrillant-28057918a/", acceptedOn:"2026-12-03"}
-        ];
+        const SO_ACCEPTED_SEED = [];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 52; // bumped 2026-12-03: 2 new accepts found (Cathy Martial, Ange Trobrillant) -- Martial was in yesterday's Dec2 Connection Request batch and accepted within a day. Both have accepted_date filled and dm_sent_date empty in connection-request-tracking-log.csv.
+        const SO_ACCEPTED_DATA_VERSION = 53; // bumped 2026-12-03: CSV-confirmation clean overwrite -- the 2 Dec3 accepts (Cathy Martial, Ange Trobrillant) had dm_sent_date=2026-12-03 marked in connection-request-tracking-log.csv and are cleared from this tab.
 
         function soAcceptedMsg(name, company){
             const fn = (name || '').split(' ')[0] || name || '';
