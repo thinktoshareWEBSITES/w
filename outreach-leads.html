@@ -2303,9 +2303,15 @@
         // members, for Sales Navigator messaging (50 fresh InMail credits cover any of them,
         // no Open Profile distinction needed per owner). Ranked by most-recent-activity.
         const SO_PREMIUM_SEED = [
+          {key:"france::celia-torrao", name:"CELIA TORRAO", company:"AQUITAINE EXPERT PROJET", url:"https://www.linkedin.com/in/c%C3%A9lia-torrao-aexpro-306036269/", lastActive:""},
+          {key:"france::charles-lorson", name:"CHARLES LORSON", company:"AMILYB_SAS MLB Création Intérieur", url:"https://www.linkedin.com/in/charles-lorson-429a73201/", lastActive:""},
+          {key:"france::charlotte-daeffler", name:"CHARLOTTE DAEFFLER", company:"XYLEO", url:"https://www.linkedin.com/in/charlotte-daeffler-9335831/", lastActive:""},
+          {key:"france::carina-richards", name:"CARINA RICHARDS", company:"ICE HOT COM", url:"https://www.linkedin.com/in/carina-richards-805a3b4/", lastActive:""},
+          {key:"france::cedric-ferrand", name:"CEDRIC FERRAND", company:"AXXENS", url:"https://www.linkedin.com/in/c%C3%A9dric-ferrand-4207222b/", lastActive:""},
+          {key:"france::baptiste-livat", name:"BAPTISTE LIVAT", company:"REGARD DE L'ARTOIS", url:"https://www.linkedin.com/in/baptiste-livat-3663ab389/", lastActive:""}
         ];
         const SO_PREMIUM_QUEUE_KEY = 'soPremiumQueueData';
-        const SO_PREMIUM_DATA_VERSION = 17; // bumped 2026-11-12: emptied -- all 7 from v16 were confirmed sent by the owner (logged in sales-navigator-sent-log.csv) but the dashboard's own per-card done-checkbox was never ticked, so they kept showing as "pending" here even though already sent. No new Sales Nav batch today (credits still exhausted) to replace them with, so clean-overwrite to empty rather than leaving stale already-sent cards visible. Dietrich/Gire remain in premium_reserve_nov12.json awaiting credits.
+        const SO_PREMIUM_DATA_VERSION = 18; // bumped 2026-12-04: resumed after sitting idle since 2026-11-12 (owner's 50 InMail credits refreshed for the new month). 6 new picks from today's France-roster manual audit, no overlap with today's Connection Request list (0 duplicate URLs checked). Only 6 found vs the usual pace -- today's roster slice skewed heavily toward local trades; see SO_DATA_VERSION=37 comment for the full pool-depth/methodology note.
 
         // Owner-approved wording (2026-10-27): mirrors Parag's own full Open Profile message
         // (PA_MESSAGE_TEMPLATES.linkedin), reframed in third person since Souranka is messaging
@@ -2439,29 +2445,29 @@
         // First France batch (2026-10-27): next 20 most-recently-active of 50 qualified BNI
         // members (the other 20 went to SO_PREMIUM_SEED, no overlap). Key = 'france::' + slug.
         const SO_CONNECT_SEED = [
-          {key:"france::charline-vuillermoz", name:"Charline VUILLERMOZ", company:"CHARLINE VUILLERMOZ AVOCAT", url:"https://www.linkedin.com/in/charline-vuillermoz-a8b0b3108/", lastActive:""},
-          {key:"france::charlotte-goissen", name:"Charlotte GOISSEN", company:"AXA EIRL GOISSEN", url:"https://www.linkedin.com/in/axagoissencharlotte/", lastActive:""},
-          {key:"france::charlotte-rannaud", name:"Charlotte RANNAUD", company:"Charlotte RANNAUD Recrutement", url:"https://www.linkedin.com/in/charlotte-rannaud/", lastActive:""},
-          {key:"france::charlene-baron", name:"Charlene BARON", company:"Office notarial Me GILLAIN et Me BARON", url:"https://www.linkedin.com/in/charl%C3%A8ne-baron-b89734a5/", lastActive:""},
-          {key:"france::chloe-bouyssou", name:"Chloe BOUYSSOU", company:"BOUYSSOU COURTAGE", url:"https://www.linkedin.com/in/chlo%C3%A9-bouyssou-436500124/", lastActive:""},
-          {key:"france::cesar-masri", name:"Cesar MASRI", company:"FORMALINK", url:"https://www.linkedin.com/in/cesar-masri/", lastActive:""},
-          {key:"france::charles-heraud", name:"Charles HERAUD", company:"ARCHITECTE DE CAMPAGNE", url:"https://www.linkedin.com/in/charles-heraud-19045565/", lastActive:""},
-          {key:"france::charles-vigier", name:"Charles VIGIER", company:"447 Expertise Comptable", url:"https://www.linkedin.com/in/charles-vigier-022279b0/", lastActive:""},
-          {key:"france::charles-weil", name:"Charles WEIL", company:"AVOCAT", url:"https://www.linkedin.com/in/charles-weil-avocat-en-droit-immobilier-795b88399/", lastActive:""},
-          {key:"france::charlotte-allou", name:"Charlotte ALLOU", company:"AXPERIA CONSULTING", url:"https://www.linkedin.com/in/charlotte-allou-320771133/", lastActive:""},
-          {key:"france::charlotte-boccoz", name:"Charlotte BOCCOZ", company:"SASU YOJO ARCHITECTURE", url:"https://www.linkedin.com/in/charlotte-boccoz-architecture-interieur-bati-ancien/", lastActive:""},
-          {key:"france::charlotte-brasset", name:"Charlotte BRASSET", company:"Mon Chasseur Immo", url:"https://www.linkedin.com/in/charlotte-brasset-immobilier/", lastActive:""},
-          {key:"france::charlotte-coutou", name:"Charlotte COUTOU", company:"Agence Comlibri", url:"https://www.linkedin.com/in/charlotte-rigal-coutou/", lastActive:""},
-          {key:"france::charlotte-dargaisse", name:"Charlotte DARGAISSE", company:"MDG CONSEILS / RESEAU ELISTA", url:"https://www.linkedin.com/in/charlotte-dargaisse-4b8823105/", lastActive:""},
-          {key:"france::charlotte-fichex", name:"Charlotte FICHEX", company:"Olifan Courtage", url:"https://www.linkedin.com/in/charlotte-fichex-ab9628189/", lastActive:""},
-          {key:"france::charlotte-lemoy", name:"Charlotte LEMOY", company:"REGO", url:"https://www.linkedin.com/in/charlotte-lemoy-078286113/", lastActive:""},
-          {key:"france::charlyne-vinouze", name:"Charlyne VINOUZE", company:"GEIREC", url:"https://www.linkedin.com/in/charlyne-vinouze-799090147/", lastActive:""},
-          {key:"france::chloe-di-martino", name:"Chloe DI MARTINO", company:"DMCD INVEST", url:"https://www.linkedin.com/in/chlo%C3%A9-di-martino-494072106/", lastActive:""},
-          {key:"france::chloe-bouchval", name:"Chloe BOUCHVAL", company:"Mon Chasseur Immo", url:"https://www.linkedin.com/in/chloebouchval/", lastActive:""},
-          {key:"france::charlie-scicchitano", name:"Charlie SCICCHITANO", company:"Diag immo 19", url:"https://www.linkedin.com/in/charlie-scicchitano-38b2a1135/", lastActive:""}
+          {key:"france::aurelie-drouart", name:"AURELIE DROUART", company:"ARCHI 3'm", url:"https://www.linkedin.com/in/aur%C3%A9lie-drouart-6249685b/", lastActive:""},
+          {key:"france::aurelie-ginestet", name:"AURELIE GINESTET", company:"Oregin", url:"https://www.linkedin.com/in/aur%C3%A9lie-ginestet-106892164/", lastActive:""},
+          {key:"france::aurelie-petitjean", name:"AURELIE PETITJEAN", company:"AXE CONCEPT COMMUNICATION", url:"https://www.linkedin.com/in/aur%C3%A9lie-petitjean-05b80549/", lastActive:""},
+          {key:"france::aurelie-leveau", name:"AURÉLIE LEVEAU", company:"IDEE'AL AMENAGEMENT", url:"https://www.linkedin.com/in/aurelie-leveau-641873a0/", lastActive:""},
+          {key:"france::aurelien-anaclet", name:"AURÉLIEN ANACLET", company:"DomeenTech", url:"https://www.linkedin.com/in/aurelien-anaclet-b5a005126/", lastActive:""},
+          {key:"france::aurelien-bonnin", name:"AURÉLIEN BONNIN", company:"ERMON PUBLICITÉ", url:"https://www.linkedin.com/in/aurelien-bonnin-863991143/", lastActive:""},
+          {key:"france::carla-essertel", name:"CARLA ESSERTEL", company:"SUPER ASSISTANTE", url:"https://www.linkedin.com/in/carla-essertel-superassistante/", lastActive:""},
+          {key:"france::cedrick-cornano", name:"CEDRICK CORNANO", company:"CORNIUM", url:"https://www.linkedin.com/in/c%C3%A9drick-cornano-25033ba8/", lastActive:""},
+          {key:"france::aurelie-cherbonnier", name:"AURÉLIE CHERBONNIER", company:"Safyr", url:"https://www.linkedin.com/in/aurelie-cherbonnier-81227b25/", lastActive:""},
+          {key:"france::aurelie-doublet-retailleau", name:"AURÉLIE DOUBLET RETAILLEAU", company:"SI-ONE", url:"https://www.linkedin.com/in/aurelie-doublet-retailleau-20b896104/", lastActive:""},
+          {key:"france::caroline-bonhomme", name:"CAROLINE BONHOMME", company:"PSYCHOLOGUE / COACH", url:"https://www.linkedin.com/in/carolinebonhomme9/", lastActive:""},
+          {key:"france::caroline-tsougas", name:"CAROLINE TSOUGAS", company:"TALA FORMATION", url:"https://www.linkedin.com/in/caroline-tsougas-1699b415a/", lastActive:""},
+          {key:"france::cedric-seveno", name:"CEDRIC SEVENO", company:"ALPHEA CONSEIL VANNES", url:"https://www.linkedin.com/in/c%C3%A9dric-s%C3%A9veno-557036113/", lastActive:""},
+          {key:"france::celia-loubinoux", name:"CELIA LOUBINOUX", company:"Qhse concept", url:"https://www.linkedin.com/in/c%C3%A9lia-loubinoux-ba3b591b0/", lastActive:""},
+          {key:"france::celine-hadjadj", name:"CELINE HADJADJ", company:"NATUREL CONSEIL", url:"https://www.linkedin.com/in/c%C3%A9line-hadjadj-4ab26928/", lastActive:""},
+          {key:"france::chloe-deparis", name:"CHLOE DEPARIS", company:"Gloriant bureautique", url:"https://www.linkedin.com/in/chlo%C3%A9-deparis-gloriant-bureautique/", lastActive:""},
+          {key:"france::cedric-manevy", name:"CEDRIC MANEVY", company:"EXCO ALPHA", url:"https://www.linkedin.com/in/c%C3%A9dric-manevy-77013455/", lastActive:""},
+          {key:"france::charlene-hadjadj", name:"CHARLENE HADJADJ", company:"SEDP", url:"https://www.linkedin.com/in/charl%C3%A8ne-hadjadj-051794122/", lastActive:""},
+          {key:"france::carole-borkowski", name:"CAROLE BORKOWSKI", company:"Concept Diag", url:"https://www.linkedin.com/in/carole-borkowski-7bb840222/", lastActive:""},
+          {key:"france::chloe-bodart", name:"CHLOÉ BODART", company:"LES COUTURIERS DE LA COM'", url:"https://www.linkedin.com/in/chlo%C3%A9-bodart-77ab5874/", lastActive:""}
         ];
         const SO_CONNECT_QUEUE_KEY = 'soConnectQueueData';
-        const SO_DATA_VERSION = 36; // bumped 2026-12-03: clean-overwrite with 20 new Connection Request candidates. Resolver/vetting top-up from Dec2 (idx1753-1822, 70 new resolved+vetted) restored pool depth to 219 eligible (idx1065+, dedup'd against both tracking logs) -- up from 175 on Dec2. Scored shortlist of 76 (67 at score=1, 9 at score=2) applying title-inclusion + business-type-fit -- this batch was unusually strong, no "ambiguous-but-plausible" fallback needed: all 20 are clean B2B professional services (5 avocat/notaire/courtage/recruitment/insurance-agent at score=2, plus expert-comptables, architectes, immobilier chasseurs, conseil-patrimoine/courtage specialists, one real-estate-diagnostics gerant). Skipped several large-insurer salaried conseillers (AG2R LA MONDIALE, GAN Prevoyance/Generali) and enterprise employees (Adecco, Mercedes-Benz, FIDAL) per the enterprise-scale exclusion. All 20 URL/name verified programmatically against the source shortlist -- no mismatches.
+        const SO_DATA_VERSION = 37; // bumped 2026-12-04: clean-overwrite with 20 new Connection Request candidates. Pool-depth check (idx1065+, matchScore>=1, matchedText required, dedup'd against both tracking logs + suspect list) found 199 eligible. This batch's roster slice skewed heavily local-trade (kitchen/bath fitters, roofers, electricians, car dealerships, florists, chimney sweeps, scaffolders, ferronniers) -- category-keyword scoring alone was unreliable here (generic Gerant/President titles say nothing about business type in France), so this list came from a full manual read of all 199 headlines rather than automated scoring. Found and fixed two real bugs in vet_france_batch.js along the way: INCLUDE_RE was missing Avocat/Notaire/Architecte/Expert-comptable/Courtier entirely, and the activity-recency parser was silently failing on every profile because LinkedIn now appends a trailing bullet to timestamps ("4w •") which broke the exact-match regex -- a re-vet of the eligible pool with both fixes is in progress in the background. Also resumed the Sales Nav InMail track today in its own existing "Sales Navigator" sub-tab (SO_PREMIUM_SEED, owner's monthly-credit-refresh cadence, idle since 2026-11-12) with 6 new picks -- see SO_PREMIUM_DATA_VERSION=18. FLAG: only found 26 genuinely B2B-fit candidates across the full 199-eligible pool today (20 here + 6 for Sales Nav, short of the 10/day target) -- a resolver top-up is likely needed soon given how thin this slice of the roster is.
 
         // Owner-approved wording (2026-10-27): mirrors Parag's own linkedin_connect note, reframed
         // as Souranka messaging on his behalf -- "communicating on behalf of Parag Nandy Roy, a BNI
@@ -2602,9 +2608,18 @@
            each time: only rows with accepted_date filled AND dm_sent_date empty -- i.e. accepted
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
-        const SO_ACCEPTED_SEED = [];
+        const SO_ACCEPTED_SEED = [
+          {key:"france::ashkhen-harutyunyan", name:"ASHKHEN HARUTYUNYAN", company:"DHF AVOCATS", url:"https://www.linkedin.com/in/ashkhen-harutyunyan-b92a1429a/", acceptedOn:"2026-12-04"},
+          {key:"france::charlotte-rannaud", name:"CHARLOTTE RANNAUD", company:"Charlotte RANNAUD Recrutement", url:"https://www.linkedin.com/in/charlotte-rannaud/", acceptedOn:"2026-12-04"},
+          {key:"france::charlotte-fichex", name:"CHARLOTTE FICHEX", company:"Olifan Courtage", url:"https://www.linkedin.com/in/charlotte-fichex-ab9628189/", acceptedOn:"2026-12-04"},
+          {key:"france::anthony-gargowitsch", name:"ANTHONY GARGOWITSCH", company:"Peinture Heibel Gargowitsch", url:"https://www.linkedin.com/in/anthony-gargowitsch-1501b3370/", acceptedOn:"2026-12-04"},
+          {key:"france::charlotte-brasset", name:"CHARLOTTE BRASSET", company:"Mon Chasseur Immo", url:"https://www.linkedin.com/in/charlotte-brasset-immobilier/", acceptedOn:"2026-12-04"},
+          {key:"france::chloe-di-martino", name:"CHLOÉ DI MARTINO", company:"DMCD INVEST", url:"https://www.linkedin.com/in/chlo%C3%A9-di-martino-494072106/", acceptedOn:"2026-12-04"},
+          {key:"france::bastien-chantier", name:"BASTIEN CHANTIER", company:"ALLIANZ", url:"https://www.linkedin.com/in/bastien-chantier-9796a7122/", acceptedOn:"2026-12-04"},
+          {key:"france::alexie-mineo-de-la-boutresse", name:"ALEXIE MINEO DE LA BOUTRESSE", company:"DBO Avocats", url:"https://www.linkedin.com/in/alexie-mineo-de-la-boutresse-542393113/", acceptedOn:"2026-12-04"}
+        ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 53; // bumped 2026-12-03: CSV-confirmation clean overwrite -- the 2 Dec3 accepts (Cathy Martial, Ange Trobrillant) had dm_sent_date=2026-12-03 marked in connection-request-tracking-log.csv and are cleared from this tab.
+        const SO_ACCEPTED_DATA_VERSION = 54; // bumped 2026-12-04: clean overwrite with the 8 new Dec4 accepts found by daily_acceptance_check.js (Ashkhen Harutyunyan, Charlotte Rannaud, Charlotte Fichex, Anthony Gargowitsch, Charlotte Brasset, Chloe Di Martino, Bastien Chantier, Alexie Mineo De La Boutresse). None have dm_sent_date yet in connection-request-tracking-log.csv -- all ready to DM.
 
         function soAcceptedMsg(name, company){
             const fn = (name || '').split(' ')[0] || name || '';
