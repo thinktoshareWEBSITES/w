@@ -2034,10 +2034,34 @@
 
         // Message text is always computed live from the current template, never stored --
         // so editing PA_MESSAGE_TEMPLATES updates every card (new and already-queued) on next render.
+
+        // Fix 2026-12-04: source CSVs (bni-us-master.csv and the France list) sometimes store
+        // names/companies in ALL CAPS, and some names carry a leading honorific with no period
+        // ("Dr Charles Langdon"). Left raw, messages either shout the recipient's name (reads as
+        // copy-pasted off a list) or greet them by their title instead of their first name ("Hi
+        // Dr," instead of "Hi Charles,"). Clean once here; every *Msg function below uses this
+        // instead of raw name.split(' ')[0].
+        const PA_HONORIFIC_RE = /^(dr|mr|mrs|ms|miss|mx|prof|rev|fr|sir|dame)\.?\s+/i;
+        function paTitleCaseIfShouting(s){
+            s = (s || '').trim();
+            if (!s) return s;
+            // Only re-case strings that are ALL CAPS (no lowercase letters present) -- leave
+            // normal mixed-case names/companies (McDonald, O'Brien, IBM-style brands) untouched
+            // so we don't fight legitimate styling that was already fine.
+            if (s === s.toUpperCase() && s !== s.toLowerCase()) {
+                s = s.toLowerCase().replace(/(^|[\s\-'’])([a-zà-öø-ÿ])/g, (m, sep, ch) => sep + ch.toUpperCase());
+            }
+            return s;
+        }
+        function paCleanFirstName(name){
+            const n = paTitleCaseIfShouting((name || '').trim().replace(PA_HONORIFIC_RE, ''));
+            return n.split(' ')[0] || n || '';
+        }
+
         function paMsg(platform, name, company){
-            const fn = (name || '').split(' ')[0] || name || '';
+            const fn = paCleanFirstName(name);
             const tpl = PA_MESSAGE_TEMPLATES[platform] || '';
-            return tpl.replace(/\{fn\}/g, fn).replace(/\{company\}/g, company || 'your business');
+            return tpl.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function paRenderPlatform(platform){
@@ -2189,8 +2213,8 @@
         const PA_ACCEPTED_DATA_VERSION = 37; // bumped 2026-12-04: added 2 non-pipeline 1st-degree connections (Ange MC Trobrillant, Onur Ataman) per owner's request -- now 1st-degree so free to DM, even though they weren't sourced through our outreach pool.
 
         function paAcceptedMsg(name, company){
-            const fn = (name || '').split(' ')[0] || name || '';
-            return PA_MESSAGE_TEMPLATES.linkedin.replace(/\{fn\}/g, fn).replace(/\{company\}/g, company || 'your business');
+            const fn = paCleanFirstName(name);
+            return PA_MESSAGE_TEMPLATES.linkedin.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function paAcceptedQueueLoad(){
@@ -2321,8 +2345,8 @@
         const SO_PREMIUM_MESSAGE_TEMPLATE = "Hi {fn}, I'm reaching out on behalf of Parag Nandy Roy, a BNI member! He's been looking at what you've built at {company}, genuinely impressive. He'd love a quick 1-2-1 to learn more about your business... the more he knows, the better referrals he can send your way. He's the founder of Think To Share, which helps businesses automate their follow-ups and lead nurturing so nothing slips through the cracks. Not a pitch, just wants to connect properly. Open to a 20-30 min chat this week or next?";
 
         function soPremiumMsg(name, company){
-            const fn = (name || '').split(' ')[0] || name || '';
-            return SO_PREMIUM_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, company || 'your business');
+            const fn = paCleanFirstName(name);
+            return SO_PREMIUM_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function soPremiumQueueLoad(){
@@ -2477,8 +2501,8 @@
         const SO_CONNECT_MESSAGE_TEMPLATE = "Hi {fn}, I'm reaching out on behalf of Parag Nandy Roy, a BNI member! Loved what you're building at {company}... keen to connect so he can send good referrals your way.";
 
         function soMsg(name, company){
-            const fn = (name || '').split(' ')[0] || name || '';
-            return SO_CONNECT_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, company || 'your business');
+            const fn = paCleanFirstName(name);
+            return SO_CONNECT_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function soQueueLoad(){
@@ -2624,8 +2648,8 @@
         const SO_ACCEPTED_DATA_VERSION = 54; // bumped 2026-12-04: clean overwrite with the 8 new Dec4 accepts found by daily_acceptance_check.js (Ashkhen Harutyunyan, Charlotte Rannaud, Charlotte Fichex, Anthony Gargowitsch, Charlotte Brasset, Chloe Di Martino, Bastien Chantier, Alexie Mineo De La Boutresse). None have dm_sent_date yet in connection-request-tracking-log.csv -- all ready to DM.
 
         function soAcceptedMsg(name, company){
-            const fn = (name || '').split(' ')[0] || name || '';
-            return SO_PREMIUM_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, company || 'your business');
+            const fn = paCleanFirstName(name);
+            return SO_PREMIUM_MESSAGE_TEMPLATE.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function soAcceptedQueueLoad(){
