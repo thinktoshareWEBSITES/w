@@ -2207,10 +2207,11 @@
            click-a-checkbox "done" state (same fix applied to Souranka's tab on 2026-11-06). */
         const PA_ACCEPTED_SEED = [
           {key:"accepted::ange-mc-trobrillant-28057918a", name:"Ange MC Trobrillant", company:"Excel' Conseils Management", url:"https://www.linkedin.com/in/ange-mc-trobrillant-28057918a/", acceptedOn:"2026-12-03"},
+          {key:"accepted::jennieedwards", name:"Jennie Edwards", company:"Guided By Imagination", url:"https://www.linkedin.com/in/jennieedwards/", acceptedOn:"2026-12-03"},
           {key:"accepted::onurataman", name:"Onur Ataman", company:"Ataman Consulting Ltd", url:"https://www.linkedin.com/in/onurataman/", acceptedOn:"2026-12-03"}
         ];
         const PA_ACCEPTED_QUEUE_KEY = 'paAcceptedQueueData';
-        const PA_ACCEPTED_DATA_VERSION = 37; // bumped 2026-12-04: added 2 non-pipeline 1st-degree connections (Ange MC Trobrillant, Onur Ataman) per owner's request -- now 1st-degree so free to DM, even though they weren't sourced through our outreach pool.
+        const PA_ACCEPTED_DATA_VERSION = 38; // bumped 2026-12-06: added Jennie Edwards (pipeline accept Dec 3, uid 517840, missed on Dec 4 check). Prev: // bumped 2026-12-04: added 2 non-pipeline 1st-degree connections (Ange MC Trobrillant, Onur Ataman) per owner's request -- now 1st-degree so free to DM, even though they weren't sourced through our outreach pool.
 
         function paAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
