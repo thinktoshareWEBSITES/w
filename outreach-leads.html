@@ -2206,16 +2206,19 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (same fix applied to Souranka's tab on 2026-11-06). */
         const PA_ACCEPTED_SEED = [
-          {key:"accepted::ange-mc-trobrillant-28057918a", name:"Ange MC Trobrillant", company:"Excel' Conseils Management", url:"https://www.linkedin.com/in/ange-mc-trobrillant-28057918a/", acceptedOn:"2026-12-03"},
+          {key:"accepted::ange-mc-trobrillant-28057918a", name:"Ange MC Trobrillant", company:"Excel' Conseils Management", url:"https://www.linkedin.com/in/ange-mc-trobrillant-28057918a/", acceptedOn:"2026-12-03", nonBni:true},
           {key:"accepted::jennieedwards", name:"Jennie Edwards", company:"Guided By Imagination", url:"https://www.linkedin.com/in/jennieedwards/", acceptedOn:"2026-12-03"},
-          {key:"accepted::onurataman", name:"Onur Ataman", company:"Ataman Consulting Ltd", url:"https://www.linkedin.com/in/onurataman/", acceptedOn:"2026-12-03"}
+          {key:"accepted::onurataman", name:"Onur Ataman", company:"Ataman Consulting Ltd", url:"https://www.linkedin.com/in/onurataman/", acceptedOn:"2026-12-03", nonBni:true},
+          {key:"accepted::usama-ganatra-7a2467130", name:"Usama Ganatra", company:"LedgerlyApps", url:"https://www.linkedin.com/in/usama-ganatra-7a2467130/", acceptedOn:"2026-12-03", nonBni:true}
         ];
         const PA_ACCEPTED_QUEUE_KEY = 'paAcceptedQueueData';
-        const PA_ACCEPTED_DATA_VERSION = 38; // bumped 2026-12-06: added Jennie Edwards (pipeline accept Dec 3, uid 517840, missed on Dec 4 check). Prev: // bumped 2026-12-04: added 2 non-pipeline 1st-degree connections (Ange MC Trobrillant, Onur Ataman) per owner's request -- now 1st-degree so free to DM, even though they weren't sourced through our outreach pool.
+        const PA_ACCEPTED_DATA_VERSION = 39; // bumped 2026-12-06: added Usama Ganatra (non-BNI); Ange/Onur/Usama flagged nonBni (no BNI line). Prev: // bumped 2026-12-06: added Jennie Edwards (pipeline accept Dec 3, uid 517840, missed on Dec 4 check). Prev: // bumped 2026-12-04: added 2 non-pipeline 1st-degree connections (Ange MC Trobrillant, Onur Ataman) per owner's request -- now 1st-degree so free to DM, even though they weren't sourced through our outreach pool.
 
-        function paAcceptedMsg(name, company){
+        // 2026-12-06: non-BNI connections (nonBni:true in the seed) get the same message minus the BNI-only parts.
+        const PA_ACCEPTED_NONBNI_TEMPLATE = "Hi {fn}, thanks for connecting! Been looking at what you've built at {company}, genuinely impressive. I'd love to learn more about your business. I'm Parag, founder of Think To Share... we help businesses automate follow-ups and lead nurturing so nothing slips through the cracks. Not a pitch, just want to connect properly. Open to a 20-30 min chat this week or next?";
+        function paAcceptedMsg(name, company, nonBni){
             const fn = paCleanFirstName(name);
-            return PA_MESSAGE_TEMPLATES.linkedin.replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
+            return (nonBni ? PA_ACCEPTED_NONBNI_TEMPLATE : PA_MESSAGE_TEMPLATES.linkedin).replace(/\{fn\}/g, fn).replace(/\{company\}/g, paTitleCaseIfShouting(company) || 'your business');
         }
 
         function paAcceptedQueueLoad(){
@@ -2256,7 +2259,7 @@
 
             listEl.innerHTML = pending.map(item => {
                 const dataName = (item.name + ' ' + item.company).toLowerCase();
-                const msg = paAcceptedMsg(item.name, item.company);
+                const msg = paAcceptedMsg(item.name, item.company, item.nonBni);
                 return '<div class="card pa-card" data-name="' + paEsc(dataName) + '" data-key="' + paEsc(item.key) + '">'
                     + '<input type="checkbox" class="pa-done-check" title="Mark done -- removes it from this list once you have DMed them" onchange="paToggleDoneAccepted(this)">'
                     + '<textarea class="full-message" style="display:none">' + paEsc(msg) + '</textarea>'
