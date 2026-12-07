@@ -2643,17 +2643,14 @@
            but genuinely not yet messaged per the real record, not per the dashboard's own
            click-a-checkbox "done" state (those two can drift apart, which is what caused this). */
         const SO_ACCEPTED_SEED = [
-          {key:"france::ashkhen-harutyunyan", name:"ASHKHEN HARUTYUNYAN", company:"DHF AVOCATS", url:"https://www.linkedin.com/in/ashkhen-harutyunyan-b92a1429a/", acceptedOn:"2026-12-04"},
-          {key:"france::charlotte-rannaud", name:"CHARLOTTE RANNAUD", company:"Charlotte RANNAUD Recrutement", url:"https://www.linkedin.com/in/charlotte-rannaud/", acceptedOn:"2026-12-04"},
-          {key:"france::charlotte-fichex", name:"CHARLOTTE FICHEX", company:"Olifan Courtage", url:"https://www.linkedin.com/in/charlotte-fichex-ab9628189/", acceptedOn:"2026-12-04"},
-          {key:"france::anthony-gargowitsch", name:"ANTHONY GARGOWITSCH", company:"Peinture Heibel Gargowitsch", url:"https://www.linkedin.com/in/anthony-gargowitsch-1501b3370/", acceptedOn:"2026-12-04"},
-          {key:"france::charlotte-brasset", name:"CHARLOTTE BRASSET", company:"Mon Chasseur Immo", url:"https://www.linkedin.com/in/charlotte-brasset-immobilier/", acceptedOn:"2026-12-04"},
-          {key:"france::chloe-di-martino", name:"CHLOÉ DI MARTINO", company:"DMCD INVEST", url:"https://www.linkedin.com/in/chlo%C3%A9-di-martino-494072106/", acceptedOn:"2026-12-04"},
-          {key:"france::bastien-chantier", name:"BASTIEN CHANTIER", company:"ALLIANZ", url:"https://www.linkedin.com/in/bastien-chantier-9796a7122/", acceptedOn:"2026-12-04"},
-          {key:"france::alexie-mineo-de-la-boutresse", name:"ALEXIE MINEO DE LA BOUTRESSE", company:"DBO Avocats", url:"https://www.linkedin.com/in/alexie-mineo-de-la-boutresse-542393113/", acceptedOn:"2026-12-04"}
+          {key:"france::berangere-taureau", name:"BÉRANGÈRE TAUREAU", company:"iad france", url:"https://www.linkedin.com/in/b%C3%A9rang%C3%A8re-taureau-619159234/", acceptedOn:"2026-12-06"},
+          {key:"france::aurelie-cherbonnier", name:"AURÉLIE CHERBONNIER", company:"Safyr", url:"https://www.linkedin.com/in/aurelie-cherbonnier-81227b25/", acceptedOn:"2026-12-06"},
+          {key:"france::charlie-scicchitano", name:"CHARLIE SCICCHITANO", company:"Diag immo 19", url:"https://www.linkedin.com/in/charlie-scicchitano-38b2a1135/", acceptedOn:"2026-12-06"},
+          {key:"france::bastien-jovelet", name:"BASTIEN JOVELET", company:"Nouvel Angle", url:"https://www.linkedin.com/in/bastien-jovelet/", acceptedOn:"2026-12-06"},
+          {key:"france::aurelie-ruffinel", name:"AURÉLIE RUFFINEL", company:"Artdent Clinic", url:"https://www.linkedin.com/in/aur%C3%A9lie-ruffinel-rabinoit/", acceptedOn:"2026-12-06"}
         ];
         const SO_ACCEPTED_QUEUE_KEY = 'soAcceptedQueueData';
-        const SO_ACCEPTED_DATA_VERSION = 54; // bumped 2026-12-04: clean overwrite with the 8 new Dec4 accepts found by daily_acceptance_check.js (Ashkhen Harutyunyan, Charlotte Rannaud, Charlotte Fichex, Anthony Gargowitsch, Charlotte Brasset, Chloe Di Martino, Bastien Chantier, Alexie Mineo De La Boutresse). None have dm_sent_date yet in connection-request-tracking-log.csv -- all ready to DM.
+        const SO_ACCEPTED_DATA_VERSION = 55; // bumped 2026-12-07: clean overwrite with the 5 new accepts found by the Dec7 validation acceptance check (Berangere Taureau, Aurelie Cherbonnier, Charlie Scicchitano, Bastien Jovelet, Aurelie Ruffinel) -- cross-checked against connection-request-tracking-log.csv, all 5 have accepted_date filled and dm_sent_date empty, nobody else in the CSV currently qualifies (the prior 8 from SO_ACCEPTED_DATA_VERSION=54 were all DMed on 2026-12-04, dm_sent_date filled, correctly dropped).
 
         function soAcceptedMsg(name, company){
             const fn = paCleanFirstName(name);
