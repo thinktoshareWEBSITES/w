@@ -2333,19 +2333,19 @@
         // members, for Sales Navigator messaging (50 fresh InMail credits cover any of them,
         // no Open Profile distinction needed per owner). Ranked by most-recent-activity.
         const SO_PREMIUM_SEED = [
-          {key:"france::benjamin-igoulzan", name:"BENJAMIN IGOULZAN", company:"CARSTAGE", url:"https://www.linkedin.com/in/benjamin-igoulzan-02706b112/", lastActive:""},
-          {key:"france::benjamin-samuel", name:"BENJAMIN SAMUEL", company:"LES DOMAINES QUI MONTENT", url:"https://www.linkedin.com/in/benjamin-samuel/", lastActive:""},
-          {key:"france::carine-bernonville", name:"CARINE BERNONVILLE", company:"SUPPLAY", url:"https://www.linkedin.com/in/carine-bernonville-5674aa198/", lastActive:""},
-          {key:"france::caroline-pelegris-de-naples", name:"CAROLINE PELEGRIS DE NAPLES", company:"Banque Populaire Aquitaine Centre Atlantique", url:"https://www.linkedin.com/in/caroline-pelegris-de-naples-2a4747a0/", lastActive:""},
-          {key:"france::charline-gruel", name:"CHARLINE GRUEL", company:"Banque populaire", url:"https://www.linkedin.com/in/charline-gruel-4051a3119/", lastActive:""},
-          {key:"france::christel-delort", name:"CHRISTEL DELORT", company:"CHRISTEL DELORT", url:"https://www.linkedin.com/in/christel-delort/", lastActive:""},
-          {key:"france::christel-lebas", name:"CHRISTEL LEBAS", company:"LC-Agir Consulting & Formation", url:"https://www.linkedin.com/in/christel-lebas-79311a34/", lastActive:""},
-          {key:"france::christelle-brand-bevia", name:"CHRISTELLE BRAND BEVIA", company:"SWISSLIFE", url:"https://www.linkedin.com/in/christelle-brand-bevia-35b6bb231/", lastActive:""},
-          {key:"france::christelle-messain", name:"CHRISTELLE MESSAIN", company:"AGENCE IMPULSION", url:"https://www.linkedin.com/in/christelle-messain-7a85b6132/", lastActive:""},
-          {key:"france::christelle-poggio", name:"CHRISTELLE POGGIO", company:"CAFPI", url:"https://www.linkedin.com/in/christelle-poggio/", lastActive:""}
+          {key:"france::axel-dassonville", name:"AXEL DASSONVILLE", company:"LE RENARD IA", url:"https://www.linkedin.com/in/axel-dassonville-100911185/", lastActive:""},
+          {key:"france::azeddine-akaaboune", name:"AZEDDINE AKAABOUNE", company:"OPTIMA ENERGIE", url:"https://www.linkedin.com/in/azeddine-akaaboune/", lastActive:""},
+          {key:"france::christophe-leon", name:"CHRISTOPHE LEON", company:"Ashler manson", url:"https://www.linkedin.com/in/christophe-leon-67059513a/", lastActive:""},
+          {key:"france::aurelien-rodet", name:"AURÉLIEN RODET", company:"SAFTI", url:"https://www.linkedin.com/in/aurelien-rodet-a29070257/", lastActive:""},
+          {key:"france::axel-le-diberder", name:"AXEL LE DIBERDER", company:"Cabinet Le Diberder et David", url:"https://www.linkedin.com/in/axel-le-diberder-421b82b0/", lastActive:""},
+          {key:"france::aymen-touhami", name:"AYMEN TOUHAMI", company:"ENDRIX", url:"https://www.linkedin.com/in/aymen-touhami-9342a7168/", lastActive:""},
+          {key:"france::aymeric-curis", name:"AYMERIC CURIS", company:"Cabinet d'avocat CURIS", url:"https://www.linkedin.com/in/aymeric-me-curis-9812bb102/", lastActive:""},
+          {key:"france::aymeric-du-noyer", name:"AYMERIC DU NOYER", company:"AXA PRÉVOYANCE ET PATRIMOINE", url:"https://www.linkedin.com/in/aymeric-du-noyer-19ba7a3a/", lastActive:""},
+          {key:"france::aymeric-lacour", name:"AYMERIC LACOUR", company:"COMAX ASSURANCES", url:"https://www.linkedin.com/in/comaxassurances/", lastActive:""},
+          {key:"france::aymeric-milan", name:"AYMERIC MILAN", company:"MILAN CIP", url:"https://www.linkedin.com/in/aymeric-milan-b92b7017/", lastActive:""}
         ];
         const SO_PREMIUM_QUEUE_KEY = 'soPremiumQueueData';
-        const SO_PREMIUM_DATA_VERSION = 19; // bumped 2026-12-07: clean-overwrite with 10 new Sales Navigator picks, pulled from the same already-vetted PASS pool as SO_DATA_VERSION=38's Connection Request list (0 overlap, same B2B-fit screening, URL-normalized dedup against both tracking logs this time to catch near-duplicate URLs like accented/query-param variants).
+        const SO_PREMIUM_DATA_VERSION = 20; // bumped 2026-12-08: clean-overwrite with 10 new Sales Navigator picks, pulled from the Dec8 pool-refill (resolved+vetted overnight from the France BNI master list after both accounts' outreach queues ran dry). 21 names qualified total, split 10 here / 11 to SO_DATA_VERSION=39's Connection Request list -- a lighter batch than usual since the refill only had time to clear ~75 unresolved candidates before hitting the 20-name target the owner set. Same B2B-fit + wrong-person screening as every prior batch, URL-normalized dedup against both tracking logs (0 overlap) and within-batch (0 dupes).
 
         // Owner-approved wording (2026-10-27): mirrors Parag's own full Open Profile message
         // (PA_MESSAGE_TEMPLATES.linkedin), reframed in third person since Souranka is messaging
@@ -2479,29 +2479,20 @@
         // First France batch (2026-10-27): next 20 most-recently-active of 50 qualified BNI
         // members (the other 20 went to SO_PREMIUM_SEED, no overlap). Key = 'france::' + slug.
         const SO_CONNECT_SEED = [
-          {key:"france::axel-calvet", name:"AXEL CALVET", company:"FEDARC", url:"https://www.linkedin.com/in/axel-calvet-1bb5566a", lastActive:""},
-          {key:"france::barbara-barre", name:"BARBARA BARRE", company:"ORSEA", url:"https://fr.linkedin.com/in/barbara-barre-canel-6955aa2", lastActive:""},
-          {key:"france::claude-richoux", name:"CLAUDE RICHOUX", company:"Cabinet 360 TRANSACTIONS", url:"https://www.linkedin.com/in/claude-richoux-a4067338/", lastActive:""},
-          {key:"france::clement-bonnet", name:"CLÉMENT BONNET", company:"BASALT_", url:"https://www.linkedin.com/in/clément-bonnet-5729b0154", lastActive:""},
-          {key:"france::david-marre", name:"DAVID MARRE", company:"AXA PREVOYANCE ET PATRIMOINE", url:"http://www.linkedin.com/in/david-marre", lastActive:""},
-          {key:"france::david-salembier", name:"DAVID SALEMBIER", company:"LEASYGO", url:"https://www.linkedin.com/in/davidsalembier/", lastActive:""},
-          {key:"france::emilie-fuentes", name:"EMILIE FUENTES", company:"EMILIE FUENTES", url:"https://www.linkedin.com/in/emilie-fuentes-b83b54b6/", lastActive:""},
-          {key:"france::emilie-garrel", name:"EMILIE GARREL", company:"Le P’ti Mag de L’Ouest", url:"https://www.linkedin.com/in/emilie-garrel-pti-mag?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bj5rMh1pWQJSnEmbPHsHWrA%3D%3D", lastActive:""},
-          {key:"france::florent-marechal", name:"FLORENT MARECHAL", company:"ABSOLEM", url:"https://www.linkedin.com/in/florent-marechal-158731112/", lastActive:""},
-          {key:"france::franck-bruneau", name:"FRANCK BRUNEAU", company:"IZIDÉE STUDIO GRAPHIQUE", url:"http://linkedin.com/in/franck-bruneau-b44b0627/?originalSubdomain=fr", lastActive:""},
-          {key:"france::guy-mordret", name:"GUY MORDRET", company:"ANAXIMANDRE", url:"https://www.linkedin.com/in/guy-mordret-352090a/", lastActive:""},
-          {key:"france::lucille-cozigou", name:"LUCILLE COZIGOU", company:"KAFETA", url:"https://www.linkedin.com/in/lucille-dagorn/", lastActive:""},
-          {key:"france::amelie-zenone", name:"AMÉLIE ZENONE", company:"AMÉLIE ZENONE", url:"https://www.linkedin.com/in/amelie-zenone/", lastActive:""},
-          {key:"france::anne-lucie-danjean", name:"ANNE-LUCIE DANJEAN", company:"Anne-Lucie DANJEAN", url:"https://www.linkedin.com/in/anne-lucie-danjean/", lastActive:""},
-          {key:"france::anthony-delpech", name:"ANTHONY DELPECH", company:"Demeures d'Occitanie", url:"https://www.linkedin.com/in/anthony-delpech-212319135/", lastActive:""},
-          {key:"france::arnaud-vuillemin", name:"ARNAUD VUILLEMIN", company:"BANQUE POPULAIRE BOURGOGNE FRANCHE COMTE", url:"https://www.linkedin.com/in/arnaud-vuillemin-%F0%9F%94%B5-0abab7139/", lastActive:""},
-          {key:"france::aude-malibrera", name:"AUDE MALIBRERA", company:"F1 groupe", url:"https://www.linkedin.com/in/aude-lm/", lastActive:""},
-          {key:"france::aurelien-badin", name:"AURELIEN BADIN", company:"ESPACES ATYPIQUES", url:"https://www.linkedin.com/in/aur%C3%A9lien-badin-83429a105/", lastActive:""},
-          {key:"france::aurore-bailleux", name:"AURORE BAILLEUX", company:"Banque Populaire Aquitaine Centre Atlantique", url:"https://www.linkedin.com/in/aurore-bailleux-75a4ba151/", lastActive:""},
-          {key:"france::aurore-de-sousa", name:"AURORE DE SOUSA", company:"Adecco", url:"https://www.linkedin.com/in/aurore-de-sousa-1426b6161/", lastActive:""}
+          {key:"france::bernard-debrion", name:"BERNARD DEBRION", company:"ALLIANZ", url:"https://www.linkedin.com/in/bernard-debrion/", lastActive:""},
+          {key:"france::bernard-gibout", name:"BERNARD GIBOUT", company:"APPOLO", url:"https://www.linkedin.com/in/bgibout/", lastActive:""},
+          {key:"france::bertrand-blondeau", name:"BERTRAND BLONDEAU", company:"AXA", url:"https://www.linkedin.com/in/bertrand-blondeau-2086b293/", lastActive:""},
+          {key:"france::bertrand-deltrieux", name:"BERTRAND DELTRIEUX", company:"Sud Media Provence", url:"https://www.linkedin.com/in/bertrand-deltrieux-78a1488b/", lastActive:""},
+          {key:"france::bertrand-faye", name:"BERTRAND FAYE", company:"NOTAIRES CŒUR DU BASSIN", url:"https://www.linkedin.com/in/bertrand-faye-765865199/", lastActive:""},
+          {key:"france::bertrand-fouques", name:"BERTRAND FOUQUES", company:"GENERALI", url:"https://www.linkedin.com/in/bertrand-fouques-6a040491/", lastActive:""},
+          {key:"france::bertrand-lavit", name:"BERTRAND LAVIT", company:"AXA LIONS PATRIMOINE SEP", url:"https://www.linkedin.com/in/bertrand-lavit/", lastActive:""},
+          {key:"france::bertrand-le-saint", name:"BERTRAND LE SAINT", company:"SARL BLS COURTAGE PRO", url:"https://www.linkedin.com/in/financeprolannion/", lastActive:""},
+          {key:"france::betty-lachance", name:"BETTY LACHANCE", company:"AQUILA RH", url:"https://www.linkedin.com/in/betty-lachance-ferreol/", lastActive:""},
+          {key:"france::blandine-toussaint", name:"BLANDINE TOUSSAINT", company:"ERECAPLURIEL SUD BASSIN", url:"https://www.linkedin.com/in/blandine-toussaint-8b26a6206/", lastActive:""},
+          {key:"france::bonifacio-gagliano", name:"BONIFACIO GAGLIANO", company:"ATRI", url:"https://www.linkedin.com/in/bonifacio-gagliano/", lastActive:""}
         ];
         const SO_CONNECT_QUEUE_KEY = 'soConnectQueueData';
-        const SO_DATA_VERSION = 38; // bumped 2026-12-07: clean-overwrite with 20 new Connection Request candidates, pulled entirely from already-vetted PASS candidates already in france_vetting_results.json -- no new LinkedIn browsing needed to build this list. Account context: both Souranka's and Parag's LinkedIn got restricted 2026-12-04 from an unattended overnight top-up pipeline running too much volume; Souranka's account hit a second scare today (acceptance check returned 0 profile links, a silent-authwall signature) that turned out to be an expired/logged-out session, fixed by the owner signing back in directly through a visible browser window -- confirmed healthy after (1727 links, 5 new accepts found). A pacing-guard hook now enforces one-account-at-a-time + daily caps automatically; see feedback-linkedin-research-pacing.md. Picks here were screened for B2B professional-services fit (consultants, finance, legal, HR, comms, brokers) and local walk-in trades (construction, plumbing/electric/HVAC, roofing, kitchen/bath fitters, car dealerships, cleaning, funeral homes) were excluded -- see SO_PREMIUM_DATA_VERSION=19 for the other 10 picks sent to Sales Navigator today.
+        const SO_DATA_VERSION = 39; // bumped 2026-12-08: clean-overwrite with 11 new Connection Request candidates (only 11, not the usual 20 -- see SO_PREMIUM_DATA_VERSION=20's comment: the Dec8 pool-refill only produced 21 qualified names total, split 10 Sales Nav / 11 here). Pulled from the Dec8 overnight resolve+vet run against the France BNI master list (category-filtered to Legal & Accounting, Finance & Insurance, Advertising & Marketing, Consulting, Computer & Programming, Employment Activities, Training & Coaching before resolving, to avoid burning LinkedIn page loads on candidates that would fail business-type screening anyway). Same B2B-fit + wrong-person-match screening as every prior batch (3 wrong-person resolver matches caught and permanently excluded this run), URL-normalized dedup against both tracking logs (0 overlap) and within-batch (0 dupes).
 
         // Owner-approved wording (2026-10-27): mirrors Parag's own linkedin_connect note, reframed
         // as Souranka messaging on his behalf -- "communicating on behalf of Parag Nandy Roy, a BNI
